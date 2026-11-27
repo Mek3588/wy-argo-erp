@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
+import { AICopilotDrawer } from './components/AICopilotDrawer';
 import { DashboardPage } from './pages/DashboardPage';
+import { AIAssistantPage } from './pages/AIAssistantPage';
 import { InventoryPage } from './pages/InventoryPage';
 import { SalesPage } from './pages/SalesPage';
 import { CustomersPage } from './pages/CustomersPage';
@@ -20,7 +22,7 @@ const MainLayout: React.FC = () => {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-sm font-semibold text-slate-500">Loading Bani Milk ERP...</p>
+          <p className="text-sm font-semibold text-slate-500">Loading WY Argo Dairy ERP...</p>
         </div>
       </div>
     );
@@ -37,6 +39,7 @@ const MainLayout: React.FC = () => {
         <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
         <main className="flex-1 p-5 lg:p-7 w-full overflow-x-hidden min-w-0">
           {activeTab === 'dashboard' && <DashboardPage setActiveTab={setActiveTab} />}
+          {activeTab === 'ai' && <AIAssistantPage />}
           {activeTab === 'inventory' && <InventoryPage />}
           {activeTab === 'sales' && <SalesPage />}
           {activeTab === 'customers' && <CustomersPage />}
@@ -45,6 +48,7 @@ const MainLayout: React.FC = () => {
           {activeTab === 'users' && <RolesUsersPage />}
         </main>
       </div>
+      <AICopilotDrawer />
     </div>
   );
 };

@@ -287,5 +287,64 @@ export const api = {
 
   // Dashboard Stats
   getDashboardStats: () => request<DashboardStats>('/dashboard/stats'),
+
+  // AI Intelligence Endpoints
+  aiChat: (query: string, history: Array<{ role: 'user' | 'assistant'; content: string }> = []) =>
+    request<{
+      reply: string;
+      category: string;
+      suggestedActions: string[];
+      dataContext: any;
+    }>('/ai/chat', {
+      method: 'POST',
+      body: JSON.stringify({ query, history }),
+    }),
+
+  aiDailyBrief: () =>
+    request<{
+      date: string;
+      summaryMarkdown: string;
+      metrics: any;
+    }>('/ai/daily-brief'),
+
+  aiSpoilageRisk: () =>
+    request<{
+      auditTimestamp: string;
+      totalMonitoredBatches: number;
+      highRiskBatchesCount: number;
+      batches: Array<{
+        id: number;
+        batchNumber: string;
+        productId: number;
+        productName: string;
+        category: string;
+        unit: string;
+        currentQuantity: number;
+        unitPrice: number;
+        costPerUnit: number;
+        expiryDate: string;
+        daysRemaining: number;
+        riskLevel: 'CRITICAL' | 'WARNING' | 'MONITORED';
+      }>;
+      markdownRecommendations: Array<{
+        batchId: number;
+        batchNumber: string;
+        productId: number;
+        productName: string;
+        daysRemaining: number;
+        currentStock: number;
+        originalPrice: number;
+        discountPercent: number;
+        discountedPrice: number;
+        reason: string;
+      }>;
+    }>('/ai/spoilage-risk'),
+
+  aiStatus: () =>
+    request<{
+      online: boolean;
+      model: string;
+      url: string;
+    }>('/ai/status'),
 };
 

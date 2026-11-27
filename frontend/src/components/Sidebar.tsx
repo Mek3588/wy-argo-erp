@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Server,
   Lock,
+  Sparkles,
   LucideIcon
 } from 'lucide-react';
 
@@ -38,6 +39,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
       icon: LayoutDashboard,
       description: 'Operations & freshness',
       group: 'Operations',
+    },
+    {
+      id: 'ai',
+      label: 'AI Intelligence Center',
+      icon: Sparkles,
+      roles: ['ADMIN', 'MANAGER', 'SALES_CASHIER', 'INVENTORY_CLERK', 'FINANCE'],
+      description: 'Qwen 1.7B Copilot & FEFO Radar',
+      group: 'Operations',
+      badge: 'v2 AI',
     },
     {
       id: 'inventory',
