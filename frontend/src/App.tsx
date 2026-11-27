@@ -4,7 +4,6 @@ import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { AICopilotDrawer } from './components/AICopilotDrawer';
 import { DashboardPage } from './pages/DashboardPage';
-import { AIAssistantPage } from './pages/AIAssistantPage';
 import { InventoryPage } from './pages/InventoryPage';
 import { SalesPage } from './pages/SalesPage';
 import { CustomersPage } from './pages/CustomersPage';
@@ -39,7 +38,6 @@ const MainLayout: React.FC = () => {
         <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
         <main className="flex-1 p-5 lg:p-7 w-full overflow-x-hidden min-w-0">
           {activeTab === 'dashboard' && <DashboardPage setActiveTab={setActiveTab} />}
-          {activeTab === 'ai' && <AIAssistantPage />}
           {activeTab === 'inventory' && <InventoryPage />}
           {activeTab === 'sales' && <SalesPage />}
           {activeTab === 'customers' && <CustomersPage />}
